@@ -11,6 +11,7 @@ use crate::{
     menu::{ButtonStyle, HudAction, TEXT_MUTED, TEXT_PRIMARY, UiSounds, spawn_button},
     net::NetworkState,
     player_model::{PlayerPose, spawn_player_model},
+    progression::{MatchCurrency, Progress, ProgressionSystems},
     protocol::{GameMode, MatchState, Phase, PlayerId, Team, WIN_BLUE, WIN_DRAW, WIN_ORANGE},
     ranked::{self, RankResult},
     settings::AudioSettings,
@@ -52,6 +53,7 @@ impl Plugin for PodiumPlugin {
                 )
                     .chain()
                     .after(WorldSystems::Net)
+                    .after(ProgressionSystems)
                     .run_if(in_state(AppState::InGame)),
             )
             .add_systems(
@@ -87,6 +89,12 @@ struct PodiumLabel(usize);
 
 #[derive(Component)]
 struct PodiumClock;
+
+#[derive(Component)]
+struct PodiumCurrencyEarned;
+
+#[derive(Component)]
+struct PodiumCurrencyTotal;
 
 #[derive(Component)]
 struct VoteHeaderText;
@@ -281,6 +289,8 @@ fn build_podium(
     assets: Res<AssetServer>,
     fonts: Res<UiKit>,
     rank: Res<RankResult>,
+    currency: Res<MatchCurrency>,
+    progress: Res<Progress>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
     mut cursor_q: Query<&mut bevy::window::CursorOptions, With<PrimaryWindow>>,
@@ -470,6 +480,66 @@ fn build_podium(
                 TextColor(KIT_YELLOW),
                 Pickable::IGNORE,
             ));
+
+            // End-of-match currency payout + saved profile balance.
+            let earned = if currency.match_id == Some(ms.match_id) {
+                currency.earned
+            } else {
+                me.map_or(0, |id| ms.kills(id))
+            };
+            let total = progress.coins;
+            let earned_label = format!(
+                "+{earned} COIN{}  ({earned} SPLAT{})",
+                if earned == 1 { "" } else { "S" },
+                if earned == 1 { "" } else { "S" },
+            );
+            let total_label = format!("PROFILE TOTAL: {total} COINS");
+            top.spawn((
+                Node {
+                    flex_direction: FlexDirection::Row,
+                    align_items: AlignItems::Center,
+                    column_gap: Val::Px(10.0),
+                    margin: UiRect::top(Val::Px(6.0)),
+                    padding: UiRect::axes(Val::Px(16.0), Val::Px(6.0)),
+                    border: UiRect::all(Val::Px(1.5)),
+                    border_radius: BorderRadius::all(Val::Px(8.0)),
+                    ..default()
+                },
+                BackgroundColor(Color::srgba(0.03, 0.045, 0.07, 0.88)),
+                BorderColor::all(Color::srgba(0.96, 0.77, 0.17, 0.55)),
+                Pickable::IGNORE,
+            ))
+            .with_children(|pill| {
+                pill.spawn((
+                    ImageNode::new(kit(&assets, "badges/coin_paint.png")),
+                    Node {
+                        width: Val::Px(24.0),
+                        height: Val::Px(24.0),
+                        ..default()
+                    },
+                    Pickable::IGNORE,
+                ));
+                pill.spawn((
+                    Text::new(earned_label),
+                    fonts.heading(22.0),
+                    TextColor(KIT_YELLOW),
+                    Pickable::IGNORE,
+                    PodiumCurrencyEarned,
+                ));
+                pill.spawn((
+                    Text::new("|"),
+                    TextFont::from_font_size(14.0),
+                    TextColor(TEXT_MUTED),
+                    Pickable::IGNORE,
+                ));
+                pill.spawn((
+                    Text::new(total_label),
+                    TextFont::from_font_size(14.0),
+                    TextColor(TEXT_PRIMARY),
+                    Pickable::IGNORE,
+                    PodiumCurrencyTotal,
+                ));
+            });
         });
 
         // Podium player nameplates.
@@ -845,6 +915,8 @@ fn update_podium_ui(
     net: Res<NetworkState>,
     library: Res<MapLibrary>,
     assets: Res<AssetServer>,
+    currency: Res<MatchCurrency>,
+    progress: Res<Progress>,
     sounds: Option<Res<UiSounds>>,
     settings: Option<Res<AudioSettings>>,
     cam_q: Query<&Camera, With<MainCamera>>,
@@ -861,6 +933,8 @@ fn update_podium_ui(
         &mut TextColor,
         Has<PodiumClock>,
         Has<VoteHeaderText>,
+        Has<PodiumCurrencyEarned>,
+        Has<PodiumCurrencyTotal>,
         Option<&VoteCardTitle>,
         Option<&VoteCardCount>,
         Option<&VoteCardStatus>,
@@ -870,7 +944,8 @@ fn update_podium_ui(
         return;
     }
 
-    let vote = &net.match_state.vote;
+    let ms = &net.match_state;
+    let vote = &ms.vote;
     let total_votes: u32 = vote.counts.iter().map(|&c| c as u32).sum();
     let winner = vote.winner;
 
@@ -956,7 +1031,7 @@ fn update_podium_ui(
         });
     }
 
-    let left = net.match_state.time_left.ceil() as u32;
+    let left = ms.time_left.ceil() as u32;
     let clock_line = if winner.is_some() {
         format!("Loading next map in {left}s...")
     } else {
@@ -967,8 +1042,30 @@ fn update_podium_ui(
     } else {
         "VOTE FOR NEXT MAP  (CLICK OR PRESS 1-3)".to_string()
     };
+    let earned = if currency.match_id == Some(ms.match_id) {
+        currency.earned
+    } else {
+        net.local_player_id.map_or(0, |id| ms.kills(id))
+    };
+    let earned_line = format!(
+        "+{earned} COIN{}  ({earned} SPLAT{})",
+        if earned == 1 { "" } else { "S" },
+        if earned == 1 { "" } else { "S" },
+    );
+    let total_line = format!("PROFILE TOTAL: {} COINS", progress.coins);
 
-    for (mut text, mut color, is_clock, is_header, title, count, status) in &mut texts {
+    for (
+        mut text,
+        mut color,
+        is_clock,
+        is_header,
+        is_earned,
+        is_total,
+        title,
+        count,
+        status,
+    ) in &mut texts
+    {
         if is_clock {
             if text.0 != clock_line {
                 text.0 = clock_line.clone();
@@ -976,6 +1073,14 @@ fn update_podium_ui(
         } else if is_header {
             if text.0 != header_line {
                 text.0 = header_line.clone();
+            }
+        } else if is_earned {
+            if text.0 != earned_line {
+                text.0 = earned_line.clone();
+            }
+        } else if is_total {
+            if text.0 != total_line {
+                text.0 = total_line.clone();
             }
         } else if let Some(title) = title {
             let is_winner = winner == Some(title.0);

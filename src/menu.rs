@@ -5,6 +5,7 @@ use crate::{
     maps::{CurrentMap, MapLibrary},
     net::{NetRole, NetworkState, Transport},
     portside::{Portside, Session, Status},
+    progression::Progress,
     protocol::{BotLevel, GameMode, MapId, MatchSettings, MovementSpeed},
     ranked::{self, Rank, Tier},
     settings::AudioSettings,
@@ -70,6 +71,7 @@ impl Plugin for MenuPlugin {
                     update_play_lobby,
                     update_match_options_ui,
                     update_rank_card,
+                    update_profile_coins,
                     style_tiles_and_tabs,
                     fit_cover_images,
                 )
@@ -870,6 +872,9 @@ enum RankCardPart {
     Record,
 }
 
+#[derive(Component)]
+struct ProfileCoinsText;
+
 /// The menu's solid backdrop colours (top and bottom).
 const MENU_BG_TOP: Color = Color::srgb(0.075, 0.094, 0.125);
 const MENU_BG_BOTTOM: Color = Color::srgb(0.035, 0.043, 0.059);
@@ -1423,6 +1428,57 @@ fn spawn_top_bar(commands: &mut Commands, assets: &AssetServer, fonts: &UiKit) {
                 },
                 Pickable::IGNORE,
             ));
+
+            // Profile currency balance pill.
+            bar.spawn((
+                Node {
+                    flex_direction: FlexDirection::Row,
+                    align_items: AlignItems::Center,
+                    column_gap: Val::Px(10.0),
+                    padding: UiRect::axes(Val::Px(14.0), Val::Px(6.0)),
+                    margin: UiRect::right(Val::Px(8.0)),
+                    border: UiRect::all(Val::Px(1.0)),
+                    border_radius: BorderRadius::all(Val::Px(6.0)),
+                    ..default()
+                },
+                BackgroundColor(TILE_BG),
+                BorderColor::all(Color::srgba(0.96, 0.77, 0.17, 0.45)),
+                Pickable::IGNORE,
+            ))
+            .with_children(|wallet| {
+                wallet.spawn((
+                    ImageNode::new(kit(assets, "badges/coin_paint.png")),
+                    Node {
+                        width: Val::Px(32.0),
+                        height: Val::Px(32.0),
+                        ..default()
+                    },
+                    Pickable::IGNORE,
+                ));
+                wallet
+                    .spawn((
+                        Node {
+                            flex_direction: FlexDirection::Column,
+                            ..default()
+                        },
+                        Pickable::IGNORE,
+                    ))
+                    .with_children(|c| {
+                        c.spawn((
+                            Text::new("0"),
+                            fonts.heading(20.0),
+                            TextColor(KIT_YELLOW),
+                            Pickable::IGNORE,
+                            ProfileCoinsText,
+                        ));
+                        c.spawn((
+                            Text::new("COINS"),
+                            TextFont::from_font_size(11.0),
+                            TextColor(TEXT_MUTED),
+                            Pickable::IGNORE,
+                        ));
+                    });
+            });
 
             bar.spawn((
                 Node {
@@ -3646,6 +3702,23 @@ fn update_rank_card(
                     t.0 = format!("WINS {}   |   LOSSES {}", rank.wins, rank.losses);
                 }
             }
+        }
+    }
+}
+
+/// Keeps the profile Coins readout in the top bar synced with `Progress`.
+fn update_profile_coins(
+    progress: Res<Progress>,
+    added: Query<(), Added<ProfileCoinsText>>,
+    mut texts: Query<&mut Text, With<ProfileCoinsText>>,
+) {
+    if added.is_empty() && !progress.is_changed() {
+        return;
+    }
+    let want = progress.coins.to_string();
+    for mut text in &mut texts {
+        if text.0 != want {
+            text.0 = want.clone();
         }
     }
 }

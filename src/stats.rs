@@ -12,7 +12,7 @@ use crate::{
     loadout::{Loadout, config_file},
     menu::{BG_CARD, MenuScreen, MenuState, TEXT_MUTED, TEXT_PRIMARY, TOP_BAR_HEIGHT},
     net::NetworkState,
-    progression::LocalSplat,
+    progression::{LocalSplat, Progress},
     protocol::{GameMode, MatchState, Phase, PlayerId, WIN_DRAW, is_bot},
     ui_kit::{KIT_YELLOW, UiKit, kit},
 };
@@ -385,11 +385,13 @@ struct StatsRoot;
 const ROW_BG: Color = Color::srgba(0.09, 0.12, 0.17, 0.85);
 const ROW_BG_ALT: Color = Color::srgba(0.06, 0.08, 0.12, 0.85);
 
+#[allow(clippy::too_many_arguments)]
 fn show_stats_screen(
     mut commands: Commands,
     state: Res<State<AppState>>,
     menu: Res<MenuState>,
     stats: Res<PlayerStats>,
+    progress: Res<Progress>,
     assets: Res<AssetServer>,
     fonts: Res<UiKit>,
     root_q: Query<Entity, With<StatsRoot>>,
@@ -401,18 +403,19 @@ fn show_stats_screen(
         }
         return;
     }
-    if !root_q.is_empty() && !stats.is_changed() {
+    if !root_q.is_empty() && !stats.is_changed() && !progress.is_changed() {
         return;
     }
     for root in &root_q {
         commands.entity(root).despawn();
     }
-    spawn_stats_screen(&mut commands, &stats, &assets, &fonts);
+    spawn_stats_screen(&mut commands, &stats, &progress, &assets, &fonts);
 }
 
 fn spawn_stats_screen(
     commands: &mut Commands,
     stats: &PlayerStats,
+    progress: &Progress,
     assets: &AssetServer,
     fonts: &UiKit,
 ) {
@@ -431,7 +434,14 @@ fn spawn_stats_screen(
     let nemesis = stats
         .nemesis_gun()
         .map_or_else(|| "-".to_string(), |(n, c)| format!("{n} ({c})"));
-    let tiles_more: [(&str, String); 8] = [
+    let tiles_more: [(&str, String); 9] = [
+        (
+            "COINS",
+            format!(
+                "{}  (lifetime {})",
+                progress.coins, progress.total_coins_earned
+            ),
+        ),
         (
             "MATCHES",
             format!(

@@ -15,6 +15,7 @@ use crate::{
     loadout::{CROSSHAIRS, GunKind, Loadout, sight_eye},
     maps::MapInfo,
     net::NetworkState,
+    progression::{MatchCurrency, Progress},
     protocol::{
         GameMode, MAX_HEALTH, MAX_ROUNDS_TO_WIN, MatchState, Phase, PlayerId, Team, WIN_BLUE,
         WIN_DRAW, WIN_ORANGE, WIN_PLAYER,
@@ -1125,6 +1126,8 @@ fn banner_for(
     combat: &Combat,
     local_state: &LocalState,
     rank: &RankResult,
+    currency: &MatchCurrency,
+    progress: &Progress,
 ) -> Option<(&'static str, String, String)> {
     let ms = &net.match_state;
     let my_team = Team::of(me);
@@ -1190,7 +1193,17 @@ fn banner_for(
                 Some(false) => "banners/banner_defeat.png",
                 None => "banners/banner_draw.png",
             };
-            let mut line = format!("Next match in {}", ms.time_left.ceil() as u32);
+            let earned = if currency.match_id == Some(ms.match_id) {
+                currency.earned
+            } else {
+                ms.kills(me)
+            };
+            let mut line = format!(
+                "+{earned} Coin{} (Total: {})  |  Next match in {}",
+                if earned == 1 { "" } else { "s" },
+                progress.coins,
+                ms.time_left.ceil() as u32
+            );
             if ms.settings.ranked && rank.match_id == Some(ms.match_id) {
                 let after = (rank.before as i32 + rank.delta).max(0) as u32;
                 line = format!(
@@ -1227,6 +1240,8 @@ fn update_banner(
     combat: Res<Combat>,
     local_state: Res<LocalState>,
     rank: Res<RankResult>,
+    currency: Res<MatchCurrency>,
+    progress: Res<Progress>,
     mut banner_q: Query<&mut Node, With<Banner>>,
     mut image_q: Query<&mut ImageNode, (With<BannerImage>, Without<BannerLine>)>,
     mut big_q: Query<&mut Text, (With<BannerBig>, Without<BannerLine>)>,
@@ -1234,7 +1249,7 @@ fn update_banner(
     mut toast_q: Query<&mut ImageNode, Without<BannerImage>>,
 ) {
     let me = net.local_player_id.unwrap_or(0);
-    let shown = banner_for(&net, me, &combat, &local_state, &rank);
+    let shown = banner_for(&net, me, &combat, &local_state, &rank, &currency, &progress);
     if let Ok(mut node) = banner_q.single_mut() {
         let want = if shown.is_some() {
             Display::Flex
