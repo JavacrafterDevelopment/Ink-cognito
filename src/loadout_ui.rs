@@ -13,9 +13,10 @@ use crate::{
     },
     menu::{
         BG_CARD, BORDER_SUBTLE, ButtonStyle, MenuScreen, MenuState, TEXT_MUTED, TEXT_PRIMARY,
-        TOP_BAR_HEIGHT, spawn_button,
+        TOP_BAR_HEIGHT, UiSounds, spawn_button,
     },
-    progression::{Progress, lock_loadout},
+    progression::{Progress, lock_loadout, part_cost, save_progress},
+    settings::AudioSettings,
     ui_kit::{KIT_YELLOW, kit},
 };
 use bevy::{
@@ -83,6 +84,7 @@ enum LoadoutAction {
     Kind(GunKind),
     Slot(Slot),
     Pick(Slot, u8),
+    Buy(Slot, u8),
     Done,
 }
 
@@ -231,7 +233,10 @@ fn on_loadout_click(
     mut book: ResMut<LoadoutBook>,
     mut screen: ResMut<LoadoutScreen>,
     mut overlay: ResMut<Overlay>,
-    progress: Res<Progress>,
+    mut progress: ResMut<Progress>,
+    mut commands: Commands,
+    sounds: Option<Res<UiSounds>>,
+    settings: Option<Res<AudioSettings>>,
 ) {
     if click.button != PointerButton::Primary {
         return;
@@ -317,6 +322,32 @@ fn on_loadout_click(
             save_loadout_book(&book);
             save_loadout(&loadout);
         }
+        LoadoutAction::Buy(slot, i) => {
+            if progress.buy_part(loadout.body, slot, i).is_none() {
+                return;
+            }
+            save_progress(&progress);
+            loadout.set(slot, i);
+            lock_loadout(&mut loadout, &progress);
+            if slot == Slot::Water {
+                loadout.kind = GunKind::Water;
+            } else if !slot.is_throwable() {
+                loadout.kind = GunKind::Paintball;
+            }
+            book.active_preset_mut().loadout = *loadout;
+            save_loadout_book(&book);
+            save_loadout(&loadout);
+            if let Some(sounds) = sounds {
+                let vol = 0.7 * settings.map(|s| s.effective_ui()).unwrap_or(1.0);
+                if vol > 0.005 {
+                    commands.spawn((
+                        AudioPlayer::new(sounds.confirm.clone()),
+                        PlaybackSettings::DESPAWN
+                            .with_volume(bevy::audio::Volume::Linear(vol)),
+                    ));
+                }
+            }
+        }
         LoadoutAction::Done => {
             screen.renaming = false;
             save_loadout_book(&book);
@@ -364,6 +395,7 @@ fn show_loadout_screen(
     let changed = loadout.is_changed()
         || book.is_changed()
         || screen.is_changed()
+        || progress.is_changed()
         || *was_embedded != embedded;
     if *was_open && !changed && !root_q.is_empty() {
         return;
@@ -646,9 +678,46 @@ fn spawn_screen(
                             Pickable::IGNORE,
                         ));
                         col.spawn((
-                            Text::new("Splat with a marker to unlock its parts and camos. Each body levels up on its own."),
+                            Text::new("Earn 1 Coin per splat in live matches. Unlock parts with challenges or buy them with Coins."),
                             TextFont::from_font_size(12.0),
                             TextColor(TEXT_MUTED),
+                            Pickable::IGNORE,
+                        ));
+                    });
+
+                    // Profile Coins balance badge (visible in both Main Menu and in-game overlay).
+                    row.spawn((
+                        Node {
+                            flex_direction: FlexDirection::Row,
+                            align_items: AlignItems::Center,
+                            column_gap: Val::Px(8.0),
+                            padding: UiRect::axes(Val::Px(12.0), Val::Px(6.0)),
+                            border: UiRect::all(Val::Px(1.0)),
+                            border_radius: BorderRadius::all(Val::Px(8.0)),
+                            ..default()
+                        },
+                        BackgroundColor(Color::srgba(0.03, 0.05, 0.08, 0.9)),
+                        BorderColor::all(Color::srgba(0.96, 0.77, 0.17, 0.5)),
+                        Pickable::IGNORE,
+                    ))
+                    .with_children(|pill| {
+                        pill.spawn((
+                            ImageNode::new(kit(assets, "badges/coin_paint.png")),
+                            Node {
+                                width: Val::Px(22.0),
+                                height: Val::Px(22.0),
+                                ..default()
+                            },
+                            Pickable::IGNORE,
+                        ));
+                        pill.spawn((
+                            Text::new(format!(
+                                "{} COIN{}",
+                                progress.coins,
+                                if progress.coins == 1 { "" } else { "S" }
+                            )),
+                            TextFont::from_font_size(15.0),
+                            TextColor(KIT_YELLOW),
                             Pickable::IGNORE,
                         ));
                     });
@@ -785,7 +854,7 @@ fn spawn_screen(
                 });
 
                 // Options for the chosen slot.
-                body.spawn(column(300.0)).with_children(|col| {
+                body.spawn(column(320.0)).with_children(|col| {
                     label(col, &slot.label().to_uppercase());
                     let chosen = loadout.get(slot);
                     let body_name = crate::loadout::BODIES
@@ -795,70 +864,123 @@ fn spawn_screen(
                     for (i, part) in slot.parts().iter().enumerate() {
                         let i = i as u8;
                         let status = progress.status(loadout.body, slot, i);
-                        let locked = status.is_some_and(|(r, have)| have < r.need);
-                        let style = if locked {
-                            ButtonStyle::LOCKED
-                        } else {
-                            style_for(i == chosen)
-                        };
-                        col.spawn((
-                            Node {
-                                flex_direction: FlexDirection::Column,
-                                padding: UiRect::axes(Val::Px(12.0), Val::Px(8.0)),
-                                row_gap: Val::Px(2.0),
-                                border_radius: BorderRadius::all(Val::Px(10.0)),
-                                ..default()
-                            },
-                            BackgroundColor(style.normal),
-                            style,
-                            LoadoutAction::Pick(slot, i),
-                        ))
-                        .with_children(|b| {
-                            b.spawn((
+                        let unlocked = progress.unlocked(loadout.body, slot, i);
+                        let locked = !unlocked;
+                        let purchased = progress.is_purchased(slot, i);
+                        let cost = part_cost(slot, i);
+                        let can_afford = progress.can_buy(loadout.body, slot, i);
+
+                        if locked {
+                            col.spawn((
                                 Node {
-                                    flex_direction: FlexDirection::Row,
-                                    align_items: AlignItems::Center,
-                                    column_gap: Val::Px(6.0),
+                                    flex_direction: FlexDirection::Column,
+                                    padding: UiRect::axes(Val::Px(12.0), Val::Px(10.0)),
+                                    row_gap: Val::Px(5.0),
+                                    border: UiRect::all(Val::Px(1.0)),
+                                    border_radius: BorderRadius::all(Val::Px(10.0)),
                                     ..default()
                                 },
+                                BackgroundColor(Color::srgba(0.06, 0.08, 0.12, 0.92)),
+                                BorderColor::all(if can_afford {
+                                    Color::srgba(0.96, 0.77, 0.17, 0.45)
+                                } else {
+                                    BORDER_SUBTLE
+                                }),
                                 Pickable::IGNORE,
                             ))
-                            .with_children(|row| {
-                                if locked {
+                            .with_children(|b| {
+                                b.spawn((
+                                    Node {
+                                        flex_direction: FlexDirection::Row,
+                                        align_items: AlignItems::Center,
+                                        justify_content: JustifyContent::SpaceBetween,
+                                        column_gap: Val::Px(8.0),
+                                        ..default()
+                                    },
+                                    Pickable::IGNORE,
+                                ))
+                                .with_children(|row| {
                                     row.spawn((
-                                        ImageNode::new(kit(assets, "icons/lock.png")),
                                         Node {
-                                            width: Val::Px(16.0),
-                                            height: Val::Px(16.0),
+                                            flex_direction: FlexDirection::Row,
+                                            align_items: AlignItems::Center,
+                                            column_gap: Val::Px(6.0),
                                             ..default()
                                         },
                                         Pickable::IGNORE,
-                                    ));
-                                }
-                                row.spawn((
-                                    Text::new(part.name),
-                                    TextFont::from_font_size(16.0),
-                                    TextColor(if locked { TEXT_MUTED } else { TEXT_PRIMARY }),
+                                    ))
+                                    .with_children(|left| {
+                                        left.spawn((
+                                            ImageNode::new(kit(assets, "icons/lock.png")),
+                                            Node {
+                                                width: Val::Px(16.0),
+                                                height: Val::Px(16.0),
+                                                ..default()
+                                            },
+                                            Pickable::IGNORE,
+                                        ));
+                                        left.spawn((
+                                            Text::new(part.name),
+                                            TextFont::from_font_size(16.0),
+                                            TextColor(TEXT_PRIMARY),
+                                            Pickable::IGNORE,
+                                        ));
+                                    });
+                                    if cost > 0 {
+                                        row.spawn((
+                                            Node {
+                                                flex_direction: FlexDirection::Row,
+                                                align_items: AlignItems::Center,
+                                                column_gap: Val::Px(4.0),
+                                                ..default()
+                                            },
+                                            Pickable::IGNORE,
+                                        ))
+                                        .with_children(|price| {
+                                            price.spawn((
+                                                ImageNode::new(kit(assets, "badges/coin_paint.png")),
+                                                Node {
+                                                    width: Val::Px(15.0),
+                                                    height: Val::Px(15.0),
+                                                    ..default()
+                                                },
+                                                Pickable::IGNORE,
+                                            ));
+                                            price.spawn((
+                                                Text::new(format!("{cost}")),
+                                                TextFont::from_font_size(13.0),
+                                                TextColor(if can_afford {
+                                                    KIT_YELLOW
+                                                } else {
+                                                    TEXT_MUTED
+                                                }),
+                                                Pickable::IGNORE,
+                                            ));
+                                        });
+                                    }
+                                });
+
+                                b.spawn((
+                                    Text::new(part.blurb),
+                                    TextFont::from_font_size(12.0),
+                                    TextColor(TEXT_MUTED),
                                     Pickable::IGNORE,
                                 ));
-                            });
-                            match status {
-                                Some((r, have)) if locked => {
+
+                                if let Some((r, have)) = status {
                                     b.spawn((
                                         Text::new(format!(
                                             "{} with the {body_name}  ({have}/{})",
                                             r.describe(),
                                             r.need
                                         )),
-                                        TextFont::from_font_size(12.0),
+                                        TextFont::from_font_size(11.0),
                                         TextColor(KIT_YELLOW),
                                         Pickable::IGNORE,
                                     ));
-                                    // How far along.
                                     b.spawn((
                                         Node {
                                             height: Val::Px(4.0),
-                                            margin: UiRect::top(Val::Px(3.0)),
                                             border_radius: BorderRadius::all(Val::Px(2.0)),
                                             overflow: Overflow::clip(),
                                             ..default()
@@ -880,15 +1002,96 @@ fn spawn_screen(
                                         ));
                                     });
                                 }
-                                _ => {
-                                    b.spawn((
-                                        Text::new(part.blurb),
-                                        TextFont::from_font_size(12.0),
-                                        TextColor(TEXT_MUTED),
+
+                                if cost > 0 {
+                                    let buy_label = if can_afford {
+                                        format!(
+                                            "BUY FOR {cost} COIN{}",
+                                            if cost == 1 { "" } else { "S" }
+                                        )
+                                    } else {
+                                        let need_more = cost.saturating_sub(progress.coins);
+                                        format!(
+                                            "{cost} COINS  (NEED {need_more} MORE)"
+                                        )
+                                    };
+                                    spawn_button(
+                                        b,
+                                        &buy_label,
+                                        LoadoutAction::Buy(slot, i),
+                                        if can_afford {
+                                            ButtonStyle::PRIMARY
+                                        } else {
+                                            ButtonStyle::LOCKED
+                                        },
+                                        32.0,
+                                        12.0,
+                                        false,
+                                    );
+                                }
+                            });
+                            continue;
+                        }
+
+                        let selected = i == chosen;
+                        let style = style_for(selected);
+                        col.spawn((
+                            Node {
+                                flex_direction: FlexDirection::Column,
+                                padding: UiRect::axes(Val::Px(12.0), Val::Px(8.0)),
+                                row_gap: Val::Px(2.0),
+                                border_radius: BorderRadius::all(Val::Px(10.0)),
+                                ..default()
+                            },
+                            BackgroundColor(style.normal),
+                            style,
+                            LoadoutAction::Pick(slot, i),
+                        ))
+                        .with_children(|b| {
+                            b.spawn((
+                                Node {
+                                    flex_direction: FlexDirection::Row,
+                                    align_items: AlignItems::Center,
+                                    justify_content: JustifyContent::SpaceBetween,
+                                    column_gap: Val::Px(6.0),
+                                    ..default()
+                                },
+                                Pickable::IGNORE,
+                            ))
+                            .with_children(|row| {
+                                row.spawn((
+                                    Text::new(part.name),
+                                    TextFont::from_font_size(16.0),
+                                    TextColor(if selected {
+                                        Color::srgb(0.071, 0.082, 0.094)
+                                    } else {
+                                        TEXT_PRIMARY
+                                    }),
+                                    Pickable::IGNORE,
+                                ));
+                                if purchased {
+                                    row.spawn((
+                                        Text::new("OWNED"),
+                                        TextFont::from_font_size(10.0),
+                                        TextColor(if selected {
+                                            Color::srgb(0.15, 0.17, 0.20)
+                                        } else {
+                                            KIT_YELLOW
+                                        }),
                                         Pickable::IGNORE,
                                     ));
                                 }
-                            }
+                            });
+                            b.spawn((
+                                Text::new(part.blurb),
+                                TextFont::from_font_size(12.0),
+                                TextColor(if selected {
+                                    Color::srgb(0.15, 0.17, 0.20)
+                                } else {
+                                    TEXT_MUTED
+                                }),
+                                Pickable::IGNORE,
+                            ));
                             if slot == Slot::Body {
                                 let rec = progress.record(i);
                                 let (have, all) = progress.unlocked_count(i);
@@ -899,7 +1102,11 @@ fn spawn_screen(
                                         if rec.splats == 1 { "" } else { "s" }
                                     )),
                                     TextFont::from_font_size(11.0),
-                                    TextColor(KIT_YELLOW),
+                                    TextColor(if selected {
+                                        Color::srgb(0.15, 0.17, 0.20)
+                                    } else {
+                                        KIT_YELLOW
+                                    }),
                                     Pickable::IGNORE,
                                 ));
                             }

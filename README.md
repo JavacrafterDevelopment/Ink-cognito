@@ -169,10 +169,12 @@ onto the window at any time to open or apply it.
    barrel, hopper, sight, stock, air tank, foregrip and camo skin, or pick a water gun, and
    choose a crosshair. The Breacher body is a paint shotgun (6 balls x 13 damage a shot) and the
    Longshot is a sniper. Your loadout is saved between runs.
-6. **Unlocks:** every marker body levels up on its own. Its camos unlock at 25, 50, 100, 150,
-   200, 300, 400 and 500 splats with that body, and its attachments unlock with splats or
-   challenges (crouching splats, splats from 25 m+, hip-fire splats and aimed splats). Only
-   splats in a live match count. Locked parts show what they need and how far along you are.
+6. **Unlocks & Currency:** every live splat awards **1 Coin** (shown with your match total and
+   profile total on the end-of-match podium and saved to your profile). Every marker body levels
+   up on its own for free challenge unlocks (camos at 25–500 splats, attachments via splats or
+   crouching / 25 m+ / hip-fire / aimed challenges), or you can spend your Coins directly in the
+   Loadout screen to unlock attachments and camos profile-wide — stronger attachments cost more
+   Coins. Locked parts show their blurb, challenge progress, and Coin price.
 7. **Splatted by:** when you're splatted, a card shows who got you (bots too), their gun turning
    in a 3D preview with every attachment and camo listed, how much health they had left and how
    far away they were.
