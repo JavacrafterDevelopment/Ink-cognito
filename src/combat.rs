@@ -442,13 +442,13 @@ fn load_fx(mut commands: Commands, assets: Res<AssetServer>, mut meshes: ResMut<
             (
                 Team::Blue,
                 assets.load(
-                    GltfAssetLabel::Scene(0).from_asset("models/projectiles/paintball_blue.glb"),
+                    GltfAssetLabel::Scene(0).from_asset("models/props-v3/projectiles/paintball_blue_v3.glb"),
                 ),
             ),
             (
                 Team::Orange,
                 assets.load(
-                    GltfAssetLabel::Scene(0).from_asset("models/projectiles/paintball_orange.glb"),
+                    GltfAssetLabel::Scene(0).from_asset("models/props-v3/projectiles/paintball_orange_v3.glb"),
                 ),
             ),
         ]

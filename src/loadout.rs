@@ -21,37 +21,37 @@ pub const BODIES: &[Part] = &[
     Part {
         name: "Vanta",
         blurb: "All-rounder. Steady rate of fire, easy to aim.",
-        model: "models/guns-v2/bodies/vanta_v2.glb",
+        model: "models/guns-v3/bodies/vanta_v3.glb",
     },
     Part {
         name: "Bulldog",
         blurb: "Heavy hitter. Slow, but every ball counts.",
-        model: "models/guns-v2/bodies/bulldog_v2.glb",
+        model: "models/guns-v3/bodies/bulldog_v3.glb",
     },
     Part {
         name: "Raptor",
         blurb: "Speedball marker. Sprays fast, spreads wide.",
-        model: "models/guns-v2/bodies/raptor_v2.glb",
+        model: "models/guns-v3/bodies/raptor_v3.glb",
     },
     Part {
         name: "Phantom",
         blurb: "Precision marker with a fast, flat shot.",
-        model: "models/guns-v2/bodies/phantom_v2.glb",
+        model: "models/guns-v3/bodies/phantom_v3.glb",
     },
     Part {
         name: "Titan",
         blurb: "Full-auto workhorse. Heavy to carry.",
-        model: "models/guns-v2/bodies/titan_v2.glb",
+        model: "models/guns-v3/bodies/titan_v3.glb",
     },
     Part {
         name: "Breacher",
         blurb: "Paint shotgun: 6 balls x 13 damage a pull. Brutal up close.",
-        model: "models/guns-v2/bodies/shotgun_v2.glb",
+        model: "models/guns-v3/bodies/shotgun_v3.glb",
     },
     Part {
         name: "Longshot",
         blurb: "Bolt-action sniper marker. Two hits splat.",
-        model: "models/guns-v2/bodies/sniper_v2.glb",
+        model: "models/guns-v3/bodies/sniper_v3.glb",
     },
 ];
 
@@ -59,42 +59,42 @@ pub const BARRELS: &[Part] = &[
     Part {
         name: "Stub",
         blurb: "Short and light: move faster, less accurate.",
-        model: "models/guns-v2/attachments/barrels/barrel_stub_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_stub_v3.glb",
     },
     Part {
         name: "Long",
         blurb: "Tighter groups and a faster ball.",
-        model: "models/guns-v2/attachments/barrels/barrel_long_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_long_v3.glb",
     },
     Part {
         name: "Shrouded",
         blurb: "Quieter shots, slightly tighter groups.",
-        model: "models/guns-v2/attachments/barrels/barrel_shrouded_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_shrouded_v3.glb",
     },
     Part {
         name: "Ported",
         blurb: "Ports tame the kick: best accuracy.",
-        model: "models/guns-v2/attachments/barrels/barrel_ported_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_ported_v3.glb",
     },
     Part {
         name: "Bull",
         blurb: "Hits harder, groups wider.",
-        model: "models/guns-v2/attachments/barrels/barrel_bull_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_bull_v3.glb",
     },
     Part {
         name: "Sawed-off",
         blurb: "Short and wide: light, hits a bit harder, sprays.",
-        model: "models/guns-v2/attachments/barrels/barrel_sawed_off_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_sawed_off_v3.glb",
     },
     Part {
         name: "Suppressor",
         blurb: "Near-silent shots, slightly tighter.",
-        model: "models/guns-v2/attachments/barrels/barrel_suppressor_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_suppressor_v3.glb",
     },
     Part {
         name: "Twin",
         blurb: "Two bores: cycles faster, groups wider.",
-        model: "models/guns-v2/attachments/barrels/barrel_twin_v2.glb",
+        model: "models/guns-v3/attachments/barrels/barrel_twin_v3.glb",
     },
 ];
 
@@ -102,42 +102,42 @@ pub const HOPPERS: &[Part] = &[
     Part {
         name: "Gravity",
         blurb: "40 balls, average reload.",
-        model: "models/guns-v2/attachments/hoppers/hopper_gravity_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_gravity_v3.glb",
     },
     Part {
         name: "Loader",
         blurb: "100 balls, slow reload.",
-        model: "models/guns-v2/attachments/hoppers/hopper_loader_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_loader_v3.glb",
     },
     Part {
         name: "Low Pro",
         blurb: "60 balls, quick reload.",
-        model: "models/guns-v2/attachments/hoppers/hopper_low_pro_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_low_pro_v3.glb",
     },
     Part {
         name: "Drum",
         blurb: "150 balls, slowest reload, heavy.",
-        model: "models/guns-v2/attachments/hoppers/hopper_drum_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_drum_v3.glb",
     },
     Part {
         name: "Pod",
         blurb: "30 balls, fastest reload.",
-        model: "models/guns-v2/attachments/hoppers/hopper_pod_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_pod_v3.glb",
     },
     Part {
         name: "Box",
         blurb: "80 balls, steady reload.",
-        model: "models/guns-v2/attachments/hoppers/hopper_box_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_box_v3.glb",
     },
     Part {
         name: "Speedfeed",
         blurb: "50 balls, quick reload.",
-        model: "models/guns-v2/attachments/hoppers/hopper_speedfeed_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_speedfeed_v3.glb",
     },
     Part {
         name: "Stick Mag",
         blurb: "25 balls, very fast swaps.",
-        model: "models/guns-v2/attachments/hoppers/hopper_stick_mag_v2.glb",
+        model: "models/guns-v3/attachments/hoppers/hopper_stick_mag_v3.glb",
     },
 ];
 
@@ -151,72 +151,72 @@ pub const SIGHTS: &[Part] = &[
     Part {
         name: "Iron",
         blurb: "Simple irons. 1.2x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_iron_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_iron_v3.glb",
     },
     Part {
         name: "Red Dot",
         blurb: "Clean dot. 1.35x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_red_dot_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_red_dot_v3.glb",
     },
     Part {
         name: "Holo",
         blurb: "Wide window. 1.5x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_holo_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_holo_v3.glb",
     },
     Part {
         name: "Scope",
         blurb: "Long range. 2.6x zoom, slower to move.",
-        model: "models/guns-v2/attachments/sights/sight_scope_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_scope_v3.glb",
     },
     Part {
         name: "Laser",
         blurb: "Tighter from the hip. 1.15x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_laser_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_laser_v3.glb",
     },
     Part {
         name: "Prism",
         blurb: "Mid-range glass. 1.8x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_prism_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_prism_v3.glb",
     },
     Part {
         name: "Reflex",
         blurb: "Open and quick. 1.3x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_reflex_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_reflex_v3.glb",
     },
     Part {
         name: "Canted Iron",
         blurb: "Irons on a 45° side mount: roll the gun to aim. 1.2x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_iron_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_iron_canted_v3.glb",
     },
     Part {
         name: "Canted Red Dot",
         blurb: "Dot on a 45° side mount: roll the gun to aim. 1.35x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_red_dot_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_red_dot_canted_v3.glb",
     },
     Part {
         name: "Canted Holo",
         blurb: "Holo on a 45° side mount: roll the gun to aim. 1.5x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_holo_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_holo_canted_v3.glb",
     },
     Part {
         name: "Canted Scope",
         blurb: "Scope on a 45° side mount: roll the gun to aim. 2.6x zoom, slower to move.",
-        model: "models/guns-v2/attachments/sights/sight_scope_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_scope_canted_v3.glb",
     },
     Part {
         name: "Canted Laser",
         blurb: "Laser on a 45° side mount. Tighter from the hip. 1.15x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_laser_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_laser_canted_v3.glb",
     },
     Part {
         name: "Canted Prism",
         blurb: "Prism on a 45° side mount: roll the gun to aim. 1.8x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_prism_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_prism_canted_v3.glb",
     },
     Part {
         name: "Canted Reflex",
         blurb: "Reflex on a 45° side mount: roll the gun to aim. 1.3x zoom.",
-        model: "models/guns-v2/attachments/sights/sight_reflex_canted_v2.glb",
+        model: "models/guns-v3/attachments/sights/sight_reflex_canted_v3.glb",
     },
 ];
 
@@ -238,23 +238,23 @@ pub fn is_canted_sight(sight: u8) -> bool {
 }
 
 /// Where to put the eye to look through a sight, in the gun's frame: the
-/// `ads_eye` / `ads_eye_canted` node of each Armory V2 sight (looking down
+/// `ads_eye` / `ads_eye_canted` node of each Armory V3 sight (looking down
 /// the node's +X with its +Y up puts the reticle dead centre). Canted eyes
 /// are also rolled 45° about +X. None for no sight and the lasers.
 pub fn sight_eye(sight: u8) -> Option<Vec3> {
     Some(match sight {
-        1 => Vec3::new(-0.03, 0.1, 0.0),
-        2 => Vec3::new(-0.01, 0.11, 0.0),
-        3 => Vec3::new(0.016, 0.108, 0.0),
-        4 => Vec3::new(-0.07, 0.102, 0.0),
-        6 => Vec3::new(-0.004, 0.106, 0.0),
-        7 => Vec3::new(0.02, 0.106, 0.0),
-        8 => Vec3::new(-0.03, 0.10297, 0.04297),
-        9 => Vec3::new(-0.01, 0.11004, 0.05004),
-        10 => Vec3::new(0.016, 0.10863, 0.04863),
-        11 => Vec3::new(-0.07, 0.10438, 0.04438),
-        13 => Vec3::new(-0.004, 0.10721, 0.04721),
-        14 => Vec3::new(0.02, 0.10721, 0.04721),
+        1 => Vec3::new(-0.04, 0.1, 0.0),
+        2 => Vec3::new(-0.06, 0.114, 0.0),
+        3 => Vec3::new(-0.06, 0.111, 0.0),
+        4 => Vec3::new(-0.07, 0.112, 0.0),
+        6 => Vec3::new(-0.05, 0.108, 0.0),
+        7 => Vec3::new(-0.06, 0.111, 0.0),
+        8 => Vec3::new(-0.04, 0.10097, 0.03897),
+        9 => Vec3::new(-0.06, 0.11087, 0.04887),
+        10 => Vec3::new(-0.06, 0.10875, 0.04675),
+        11 => Vec3::new(-0.07, 0.10946, 0.04746),
+        13 => Vec3::new(-0.05, 0.10663, 0.04463),
+        14 => Vec3::new(-0.06, 0.10875, 0.04675),
         _ => return None,
     })
 }
@@ -268,32 +268,32 @@ pub const STOCKS: &[Part] = &[
     Part {
         name: "Fixed",
         blurb: "Solid shoulder: steadier aim.",
-        model: "models/guns-v2/attachments/stocks/stock_fixed_v2.glb",
+        model: "models/guns-v3/attachments/stocks/stock_fixed_v3.glb",
     },
     Part {
         name: "Skeleton",
         blurb: "Light frame: a little steadier, still quick.",
-        model: "models/guns-v2/attachments/stocks/stock_skeleton_v2.glb",
+        model: "models/guns-v3/attachments/stocks/stock_skeleton_v3.glb",
     },
     Part {
         name: "Collapsible",
         blurb: "Balanced steadiness and speed.",
-        model: "models/guns-v2/attachments/stocks/stock_collapsible_v2.glb",
+        model: "models/guns-v3/attachments/stocks/stock_collapsible_v3.glb",
     },
     Part {
         name: "Cheek Rise",
         blurb: "Steadiest aim, heaviest stock.",
-        model: "models/guns-v2/attachments/stocks/stock_cheek_rise_v2.glb",
+        model: "models/guns-v3/attachments/stocks/stock_cheek_rise_v3.glb",
     },
     Part {
         name: "Minimal",
         blurb: "A bare brace: quick, a little steadier.",
-        model: "models/guns-v2/attachments/stocks/stock_minimal_v2.glb",
+        model: "models/guns-v3/attachments/stocks/stock_minimal_v3.glb",
     },
     Part {
         name: "Thumbhole",
         blurb: "Locked-in grip: very steady aim.",
-        model: "models/guns-v2/attachments/stocks/stock_thumbhole_v2.glb",
+        model: "models/guns-v3/attachments/stocks/stock_thumbhole_v3.glb",
     },
 ];
 
@@ -301,32 +301,32 @@ pub const TANKS: &[Part] = &[
     Part {
         name: "HPA Small",
         blurb: "Light air tank.",
-        model: "models/guns-v2/attachments/tanks/tank_hpa_small_v2.glb",
+        model: "models/guns-v3/attachments/tanks/tank_hpa_small_v3.glb",
     },
     Part {
         name: "HPA Large",
         blurb: "More pressure: faster balls, heavier.",
-        model: "models/guns-v2/attachments/tanks/tank_hpa_large_v2.glb",
+        model: "models/guns-v3/attachments/tanks/tank_hpa_large_v3.glb",
     },
     Part {
         name: "HPA Carbon",
         blurb: "Fast balls without the weight.",
-        model: "models/guns-v2/attachments/tanks/tank_hpa_carbon_v2.glb",
+        model: "models/guns-v3/attachments/tanks/tank_hpa_carbon_v3.glb",
     },
     Part {
         name: "CO2",
         blurb: "Cheap and cold: slower balls, quicker cycling.",
-        model: "models/guns-v2/attachments/tanks/tank_co2_v2.glb",
+        model: "models/guns-v3/attachments/tanks/tank_co2_v3.glb",
     },
     Part {
         name: "HPA Mini",
         blurb: "Tiny and light: a touch slower balls.",
-        model: "models/guns-v2/attachments/tanks/tank_hpa_mini_v2.glb",
+        model: "models/guns-v3/attachments/tanks/tank_hpa_mini_v3.glb",
     },
     Part {
         name: "Twin Bottle",
         blurb: "Most pressure: fastest balls, heaviest.",
-        model: "models/guns-v2/attachments/tanks/tank_twin_bottle_v2.glb",
+        model: "models/guns-v3/attachments/tanks/tank_twin_bottle_v3.glb",
     },
 ];
 
@@ -339,27 +339,27 @@ pub const FOREGRIPS: &[Part] = &[
     Part {
         name: "Vertical",
         blurb: "Tighter groups while moving.",
-        model: "models/guns-v2/attachments/foregrips/grip_vertical_v2.glb",
+        model: "models/guns-v3/attachments/foregrips/grip_vertical_v3.glb",
     },
     Part {
         name: "Angled",
         blurb: "Faster to aim, slightly tighter.",
-        model: "models/guns-v2/attachments/foregrips/grip_angled_v2.glb",
+        model: "models/guns-v3/attachments/foregrips/grip_angled_v3.glb",
     },
     Part {
         name: "Bipod",
         blurb: "Very tight when still, heavy.",
-        model: "models/guns-v2/attachments/foregrips/grip_bipod_v2.glb",
+        model: "models/guns-v3/attachments/foregrips/grip_bipod_v3.glb",
     },
     Part {
         name: "Handstop",
         blurb: "Slightly tighter, no weight.",
-        model: "models/guns-v2/attachments/foregrips/grip_handstop_v2.glb",
+        model: "models/guns-v3/attachments/foregrips/grip_handstop_v3.glb",
     },
     Part {
         name: "Stubby",
         blurb: "Short grip: tighter while moving.",
-        model: "models/guns-v2/attachments/foregrips/grip_stubby_v2.glb",
+        model: "models/guns-v3/attachments/foregrips/grip_stubby_v3.glb",
     },
 ];
 
