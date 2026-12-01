@@ -2,26 +2,26 @@
   "schema": 1,
   "channels": {
     "beta": {
-      "version": "0.8.2",
-      "published": "2026-11-27T23:11:19Z",
-      "notes": "## What's Changed\n* Add standalone 3D model editor (ink-model-editor) by @JavacrafterDevelopment in https://github.com/JavacrafterDevelopment/Ink-cognito/pull/31\n* Release 0.8.2: standalone 3D model editor by @JavacrafterDevelopment in https://github.com/JavacrafterDevelopment/Ink-cognito/pull/32\n\n\n**Full Changelog**: https://github.com/JavacrafterDevelopment/Ink-cognito/compare/v0.8.1...v0.8.2",
-      "page": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/tag/v0.8.2",
+      "version": "0.9.0",
+      "published": "2026-12-01T06:53:46Z",
+      "notes": "## What's Changed\n* Release 0.9.0: Coins currency and attachment purchasing by @JavacrafterDevelopment in https://github.com/JavacrafterDevelopment/Ink-cognito/pull/33\n\n\n**Full Changelog**: https://github.com/JavacrafterDevelopment/Ink-cognito/compare/v0.8.2...v0.9.0",
+      "page": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/tag/v0.9.0",
       "package": {
-        "url": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/download/v0.8.2/Ink-cognito-macos.zip",
-        "size": 153652788,
-        "sha256": "7772dfef87650c14a98f574a448a6d367ed7fafb8bac5e40cacb19dfb29e829e"
+        "url": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/download/v0.9.0/Ink-cognito-macos.zip",
+        "size": 153713433,
+        "sha256": "ff999feb2cc1004c4756e6ca2351b297f016265da9dc1a8302de264b5637d475"
       },
       "exe": "Ink-cognito.app/Contents/MacOS/ink-cognito",
       "files": [
         {
           "path": "Ink-cognito.app/Contents/Info.plist",
           "size": 1140,
-          "sha256": "5b5e22a4ea55d5832ac81c7bad888a2d3b39babf20dc84246c5f110f9f9c29b7"
+          "sha256": "eef591b86998d43ed6a1dce656924ed4a1b63d0e6c5574595d4fb64ddafc5b08"
         },
         {
           "path": "Ink-cognito.app/Contents/MacOS/ink-cognito",
-          "size": 150917536,
-          "sha256": "ae0f67e94476d1a91c04e1bd2c19541104acb01c4aaf7d8b3fc8853453966455"
+          "size": 151113248,
+          "sha256": "8d5f9e558e3de798e5450dffd2f78caec62ad49cdbb00c1178dd605c71e02931"
         },
         {
           "path": "Ink-cognito.app/Contents/MacOS/ink-map-editor",
@@ -3151,26 +3151,26 @@
       ]
     },
     "stable": {
-      "version": "0.8.2",
-      "published": "2026-11-27T23:11:19Z",
-      "notes": "## What's Changed\n* Add standalone 3D model editor (ink-model-editor) by @JavacrafterDevelopment in https://github.com/JavacrafterDevelopment/Ink-cognito/pull/31\n* Release 0.8.2: standalone 3D model editor by @JavacrafterDevelopment in https://github.com/JavacrafterDevelopment/Ink-cognito/pull/32\n\n\n**Full Changelog**: https://github.com/JavacrafterDevelopment/Ink-cognito/compare/v0.8.1...v0.8.2",
-      "page": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/tag/v0.8.2",
+      "version": "0.9.0",
+      "published": "2026-12-01T06:53:46Z",
+      "notes": "## What's Changed\n* Release 0.9.0: Coins currency and attachment purchasing by @JavacrafterDevelopment in https://github.com/JavacrafterDevelopment/Ink-cognito/pull/33\n\n\n**Full Changelog**: https://github.com/JavacrafterDevelopment/Ink-cognito/compare/v0.8.2...v0.9.0",
+      "page": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/tag/v0.9.0",
       "package": {
-        "url": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/download/v0.8.2/Ink-cognito-macos.zip",
-        "size": 153652788,
-        "sha256": "7772dfef87650c14a98f574a448a6d367ed7fafb8bac5e40cacb19dfb29e829e"
+        "url": "https://github.com/JavacrafterDevelopment/Ink-cognito/releases/download/v0.9.0/Ink-cognito-macos.zip",
+        "size": 153713433,
+        "sha256": "ff999feb2cc1004c4756e6ca2351b297f016265da9dc1a8302de264b5637d475"
       },
       "exe": "Ink-cognito.app/Contents/MacOS/ink-cognito",
       "files": [
         {
           "path": "Ink-cognito.app/Contents/Info.plist",
           "size": 1140,
-          "sha256": "5b5e22a4ea55d5832ac81c7bad888a2d3b39babf20dc84246c5f110f9f9c29b7"
+          "sha256": "eef591b86998d43ed6a1dce656924ed4a1b63d0e6c5574595d4fb64ddafc5b08"
         },
         {
           "path": "Ink-cognito.app/Contents/MacOS/ink-cognito",
-          "size": 150917536,
-          "sha256": "ae0f67e94476d1a91c04e1bd2c19541104acb01c4aaf7d8b3fc8853453966455"
+          "size": 151113248,
+          "sha256": "8d5f9e558e3de798e5450dffd2f78caec62ad49cdbb00c1178dd605c71e02931"
         },
         {
           "path": "Ink-cognito.app/Contents/MacOS/ink-map-editor",
