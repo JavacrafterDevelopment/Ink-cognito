@@ -1043,8 +1043,8 @@ mod tests {
     fn real_repo_glbs_import_and_round_trip_if_present() {
         let repo_assets = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../assets/models");
         let samples = [
-            "bunkers/brick.glb",
-            "players/blue_player_rigged.glb",
+            "props-v3/bunkers/brick_v3.glb",
+            "players-v3/blue_player_v3.glb",
             "water-guns-v2/minnow_v2.glb",
         ];
         for rel in samples {

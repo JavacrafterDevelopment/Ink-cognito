@@ -794,7 +794,7 @@ fn perimeter(kind: Perimeter, h: Vec2, out: &mut Built) {
                             (side * h.x, along, FRAC_PI_2)
                         };
                         model(
-                            "models/props/netting_fence_section.glb",
+                            "models/props-v3/props/netting_fence_section_v3.glb",
                             Vec3::new(x, 0.0, z),
                             rot,
                             scale,
@@ -805,8 +805,8 @@ fn perimeter(kind: Perimeter, h: Vec2, out: &mut Built) {
         }
         Perimeter::Concrete | Perimeter::Fence => {
             let (path, depth) = match kind {
-                Perimeter::Concrete => ("models/map-kit/walls/concrete_wall_2m.glb", 0.15),
-                _ => ("models/map-kit/structures/fence_wood_2m.glb", 0.06),
+                Perimeter::Concrete => ("models/props-v3/map-kit/walls/concrete_wall_2m_v3.glb", 0.15),
+                _ => ("models/props-v3/map-kit/structures/fence_wood_2m_v3.glb", 0.06),
             };
             for (len, along_x) in [(h.x * 2.0, true), (h.y * 2.0, false)] {
                 let count = (len / 2.0).round().max(1.0) as i32;
@@ -826,7 +826,7 @@ fn perimeter(kind: Perimeter, h: Vec2, out: &mut Built) {
             // Corner posts.
             for (sx, sz) in [(-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)] {
                 model(
-                    "models/map-kit/props/boundary_post.glb",
+                    "models/props-v3/map-kit/props/boundary_post_v3.glb",
                     Vec3::new(sx * (h.x + depth), 0.0, sz * (h.y + depth)),
                     0.0,
                     1.0,

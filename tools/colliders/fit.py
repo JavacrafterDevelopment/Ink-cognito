@@ -327,7 +327,8 @@ def fit_cylinder(points):
 
 def _pca_frame(points):
     centered = points - points.mean(0)
-    _, _, vt = np.linalg.svd(centered, full_matrices=False)
+    # full_matrices: a frame of three axes even for one or two points.
+    _, _, vt = np.linalg.svd(centered, full_matrices=True)
     return vt
 
 

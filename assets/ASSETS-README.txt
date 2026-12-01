@@ -7,14 +7,15 @@ preview_textures.png and preview_models.png show everything at a glance.
 
 FOLDER MAP
 assets/models/
-  guns-v2/bodies, guns-v2/attachments/*, guns-v2/factory-builds   modular paintball guns (Armory V2: textured, see-through sights, ads_eye nodes) (see LowPoly Armory README for mount points)
-  players/            blue + orange rigged players (Idle + Walk animations)
+  guns-v3/bodies, guns-v3/attachments/*, guns-v3/factory-builds   modular paintball guns (Armory V3: real-world-style, textured PBR,
+                      see-through sights, ads_eye nodes; same frame and mount points as V1/V2)
+  players-v3/         blue + orange rigged paintball players (Armory V3: padded jersey, mask, pod pack; same 22-bone rig
+                      and 14 clips in the same order as before)
   water-guns-v2/      minnow, tidal, monsoon (V2: translucent water with slosh morph targets)
-  projectiles/        paintball_{blue,orange,yellow,pink} (real 17.3 mm size), paintball_shell_shards, water_balloon
-  bunkers/            inflatable airball set: can, mini_can, cake, dorito, brick, snake, temple, tall_wall, tree
-  props/              barrel, crate, sandbag_wall, netting_fence_section, field_cone,
-                      flag_blue/orange (pole + base), spawn_pad_blue/orange
-  pickups/            pod_pickup, paint_case, air_refill_station
+  props-v3/           every placeable prop, bunker, pickup and projectile (Armory V3: textured PBR). Same sub-folders as the
+                      original pack (bunkers, paintball-field, pickups, projectiles, props/*, map-kit/*, building-blocks/*,
+                      environment/*, industrial/*, interior/*, nature/*, urban/*, weapons/*); file name = original + _v3.
+                      Each one fits the original's bounding box, so footprint, origin, facing and ground height are unchanged.
 assets/textures/
   splats/             splat_01-08 (05-08 are stretched for angled hits), drip_01-04 for walls,
                       splat_atlas_4x3 (all 12 in one 2048x1536 sheet, 512px cells)

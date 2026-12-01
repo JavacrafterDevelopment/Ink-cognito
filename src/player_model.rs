@@ -38,8 +38,8 @@ impl Plugin for PlayerModelPlugin {
     }
 }
 
-pub const BLUE_MODEL: &str = "models/players/blue_player_rigged.glb";
-pub const ORANGE_MODEL: &str = "models/players/orange_player_rigged.glb";
+pub const BLUE_MODEL: &str = "models/players-v3/blue_player_v3.glb";
+pub const ORANGE_MODEL: &str = "models/players-v3/orange_player_v3.glb";
 
 pub fn model_path(team: Team) -> &'static str {
     match team {
