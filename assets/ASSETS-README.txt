@@ -7,12 +7,12 @@ preview_textures.png and preview_models.png show everything at a glance.
 
 FOLDER MAP
 assets/models/
-  guns-v3/bodies, guns-v3/attachments/*, guns-v3/factory-builds   modular paintball guns (Armory V3: real-world-style, textured PBR,
+  guns-v3/bodies, guns-v3/attachments/*, guns-v3/factory-builds   modular paintball guns (Armory V3: real-world-style, plain solid-colour PBR, no image textures,
                       see-through sights, ads_eye nodes; same frame and mount points as V1/V2)
   players-v3/         blue + orange rigged paintball players (Armory V3: padded jersey, mask, pod pack; same 22-bone rig
                       and 14 clips in the same order as before)
   water-guns-v2/      minnow, tidal, monsoon (V2: translucent water with slosh morph targets)
-  props-v3/           every placeable prop, bunker, pickup and projectile (Armory V3: textured PBR). Same sub-folders as the
+  props-v3/           every placeable prop, bunker, pickup and projectile (Armory V3: plain solid-colour PBR, no image textures). Same sub-folders as the
                       original pack (bunkers, paintball-field, pickups, projectiles, props/*, map-kit/*, building-blocks/*,
                       environment/*, industrial/*, interior/*, nature/*, urban/*, weapons/*); file name = original + _v3.
                       Each one fits the original's bounding box, so footprint, origin, facing and ground height are unchanged.
